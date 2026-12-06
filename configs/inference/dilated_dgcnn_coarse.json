@@ -4,5 +4,10 @@
     "stage_1": "../checkpoints/coarse/dilated_dgcnn/stage1",
     "stage_2": "../checkpoints/coarse/dilated_dgcnn/stage2",
     "stage_3": "../checkpoints/coarse/dilated_dgcnn/stage3"
+  },
+  "stage_params": {
+    "stage_1": {"k_neighbor": 20, "dilated_k_sample": 100, "world_radius": 20},
+    "stage_2": {"k_neighbor": 20, "dilated_k_sample": 100, "world_radius": 30},
+    "stage_3": {"k_neighbor": 20, "dilated_k_sample": 250, "world_radius": 30}
   }
 }

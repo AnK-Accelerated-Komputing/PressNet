@@ -51,7 +51,7 @@ class Model(nn.Module):
             self.is_multigraph = False
             self.learned_model = gcn.GCN(
                 nfeat=9,  # Assuming node feature size is 4
-                nhid=128,
+                nhid=params.get('gcn_hidden', 128),
                 output=params['size'],
                 dropout=0.1,
                 edge_dim=params['edge_dim']  # Assuming edge feature size is 8
@@ -78,7 +78,7 @@ class Model(nn.Module):
         elif core_model_name == "transolver":
             self.core_model = transolver
             self.is_multigraph = False
-            self.learned_model = transolver.Model(n_hidden=256, n_layers=8, space_dim=3,
+            self.learned_model = transolver.Model(n_hidden=params.get('n_hidden', 256), n_layers=params.get('n_layers', 8), space_dim=3,
 				fun_dim=0,
 				n_head=8,
 				mlp_ratio=2, out_dim=4,
@@ -145,7 +145,7 @@ class Model(nn.Module):
         # print(senders.shape, receivers.shape)
 
         # find world edge
-        radius = 30
+        radius = self._params.get('world_radius', 30)
         world_distance_matrix = torch.cdist(world_pos, world_pos, p=2)
         # print("----------------------------------")
         # print(torch.nonzero(world_distance_matrix).shape[0])

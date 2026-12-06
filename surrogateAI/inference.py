@@ -87,9 +87,17 @@ def load_model(inference_config, params, checkpoint_path_1, checkpoint_path_2, c
     print(f"[INIT] Stage 2 architecture: {core_name_2}")
     print(f"[INIT] Stage 3 architecture: {core_name_3}")
 
-    model1 = params['model'].Model(params, core_model_name=core_name_1)
-    model2 = params['model'].Model(params, core_model_name=core_name_2)
-    model3 = params['model'].Model(params, core_model_name=core_name_3)
+    # per-stage architecture settings (edge_dim, slice, message_passing_steps, world_radius, ...)
+    stage_params = inference_config.get('stage_params') or {}
+
+    def _stage_p(i):
+        merged = dict(params)
+        merged.update(stage_params.get(f'stage_{i}', {}))
+        return merged
+
+    model1 = params['model'].Model(_stage_p(1), core_model_name=core_name_1)
+    model2 = params['model'].Model(_stage_p(2), core_model_name=core_name_2)
+    model3 = params['model'].Model(_stage_p(3), core_model_name=core_name_3)
 
     # 2. Helper function to check files before loading based on prefix priority
     def safe_load(model, target_path, stage_name):
@@ -432,7 +440,7 @@ def concat_trajectories(trajectories1, trajectories2, trajectories3):
 
 def inference(checkpoint_path_1, checkpoint_path_2, checkpoint_path_3, val_file_path, rollout_dir, continuous=True,
               evaluate=False, animation=False, split_type='val', core_model='encode_process_decode',
-              teacher_forcing=False):
+              teacher_forcing=False, stage_params=None):
     """
     Complete inference pipeline for 3-stage press simulation.
 
@@ -450,6 +458,7 @@ def inference(checkpoint_path_1, checkpoint_path_2, checkpoint_path_3, val_file_
         'model': 'press',
         'mode': 'all',
         'core_model': core_model,
+        'stage_params': stage_params,
         'aggregator': 'sum',
         'steps': 16,
         'attention': False
@@ -597,6 +606,7 @@ def main():
         split_type=args.split,
         core_model=core_model,
         teacher_forcing=args.one_step,
+        stage_params=cfg.get('stage_params'),
     )
 
 

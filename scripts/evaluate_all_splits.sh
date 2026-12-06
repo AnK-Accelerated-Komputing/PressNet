@@ -28,5 +28,5 @@ run() {  # name file split
 }
 
 run in_distribution "$DATA_DIR/${MESH}_1500_train_val.h5"     val    # 35 validation trajectories
-run extrapolation   "$DATA_DIR/${MESH}_1500_extrapolation.h5" test   # 13 trajectories
-run unseen          "$DATA_DIR/${MESH}_1500_unseen.h5"        test   # 20 trajectories
+run extrapolation   "$DATA_DIR/${MESH}_1500_explicit.h5" test   # 13 trajectories
+run unseen          "$DATA_DIR/${MESH}_1500_ranges.h5"        test   # 20 trajectories

@@ -8,7 +8,7 @@
 
 | Mesh | Files | Link |
 |---|---|---|
-| coarse | `coarse_1500_train_val.h5` (+ `_meta.json`), `coarse_1500_extrapolation.h5`, `coarse_1500_unseen.h5` | *(coming soon)* |
+| coarse | `coarse_1500_train_val.h5` (+ `_meta.json`), `coarse_1500_explicit.h5`, `coarse_1500_ranges.h5` | *(coming soon)* |
 | medium | same pattern | *(coming soon)* |
 | fine | same pattern | *(coming soon)* |
 | raw ANSYS exports | per-trajectory folders | *(coming soon)* |
@@ -19,8 +19,8 @@ Place each mesh in its own folder:
 datasets/data/
 ├── coarse/
 │   ├── coarse_1500_train_val.h5            + coarse_1500_train_val_meta.json
-│   ├── coarse_1500_extrapolation.h5        + coarse_1500_extrapolation_meta.json
-│   └── coarse_1500_unseen.h5               + coarse_1500_unseen_meta.json
+│   ├── coarse_1500_explicit.h5        + coarse_1500_explicit_meta.json
+│   └── coarse_1500_ranges.h5               + coarse_1500_ranges_meta.json
 ├── medium/
 └── fine/
 ```
@@ -32,8 +32,8 @@ datasets/data/
 | File | Trajectories | Content | Used for |
 |---|---|---|---|
 | `*_train_val.h5` | 117 | 13 die shapes | split 70/30 at trajectory level with a fixed seed (42) into 82 train / 35 validation; `--split val` gives the 35 in-distribution evaluation trajectories |
-| `*_extrapolation.h5` | 13 | one withheld parametric variation of each of the 13 seen shapes | `--split test` |
-| `*_unseen.h5` | 20 | two die shapes (`w`, `rect`) with all their variations | `--split test` |
+| `*_explicit.h5` | 13 | one withheld parametric variation of each of the 13 seen shapes | `--split test` |
+| `*_ranges.h5` | 20 | two die shapes (`w`, `rect`) with all their variations | `--split test` |
 
 `utilities/dataset.py` does the 70/30 split itself (`random.seed(42)`, shuffle of the group names, first 70 % train); `--split test` uses every group of the file.
 
@@ -58,3 +58,5 @@ The matching `<name>_meta.json` has one entry per group (`data type`, `number of
 ## Creating your own data
 
 See [../tutorials/generate_data.md](../tutorials/generate_data.md) and `data_gen/`. To look at a file: `python tutorials/inspect_h5.py datasets/data/coarse/coarse_1500_train_val.h5`.
+
+`*_test.h5` is the union of the two held-out files (13 + 20 = 33 trajectories) and can be used to evaluate both in one pass. File naming: `explicit` is the extrapolation split (parametric variations withheld from seen shapes), `ranges` is the unseen-shape split.

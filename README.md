@@ -142,7 +142,7 @@ Useful variants:
 ```bash
 # held-out splits: pass the extrapolation / unseen-shape file with --split test
 python inference.py --config ../configs/inference/transolver_coarse.json \
-    --data ../datasets/data/coarse/coarse_1500_unseen.h5 --split test --out ../outputs/transolver_coarse/unseen --evaluate
+    --data ../datasets/data/coarse/coarse_1500_ranges.h5 --split test --out ../outputs/transolver_coarse/unseen --evaluate
 
 # one-step protocol (ground truth fed at every step, no error accumulation)
 python inference.py ... --one_step

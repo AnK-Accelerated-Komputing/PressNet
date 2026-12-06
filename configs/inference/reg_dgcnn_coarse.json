@@ -4,5 +4,10 @@
     "stage_1": "../checkpoints/coarse/reg_dgcnn/stage1",
     "stage_2": "../checkpoints/coarse/reg_dgcnn/stage2",
     "stage_3": "../checkpoints/coarse/reg_dgcnn/stage3"
+  },
+  "stage_params": {
+    "stage_1": {"k_neighbor": 100, "world_radius": 30},
+    "stage_2": {"k_neighbor": 80, "world_radius": 30},
+    "stage_3": {"k_neighbor": 80, "world_radius": 30}
   }
 }
