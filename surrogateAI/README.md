@@ -75,4 +75,4 @@ Metric definition: nMAE and nRMSE in percent over the blank (`NORMAL`) nodes and
 
 ## Per-stage architecture settings
 
-The three stage networks of one model do not have to share every architecture setting. An inference config may carry a `stage_params` block that overrides the defaults of `inference.py` for each stage (`k_neighbor`, `dilated_k_sample`, `message_passing_steps`, `slice`, `edge_dim`, `world_radius`, and for the model builders `gcn_hidden`, `n_hidden`, `n_layers`). See `configs/inference/dilated_dgcnn_coarse.json` for an example. Released checkpoints must be loaded with the settings they were trained with.
+The three stage networks of one model do not have to share every architecture setting. An inference config may carry a `stage_params` block that overrides the defaults of `inference.py` for each stage (`k_neighbor`, `dilated_k_sample`, `message_passing_steps`, `slice`, `edge_dim`, and for the model builders `gcn_hidden`, `n_hidden`, `n_layers`). See `configs/inference/dilated_dgcnn_coarse.json` for an example. Released checkpoints must be loaded with the settings they were trained with.
