@@ -8,10 +8,10 @@
 
 | Mesh | Files | Link |
 |---|---|---|
-| coarse | `coarse_1500_train_val.h5` (+ `_meta.json`), `coarse_1500_explicit.h5`, `coarse_1500_ranges.h5` | *(coming soon)* |
-| medium | same pattern | *(coming soon)* |
-| fine | same pattern | *(coming soon)* |
-| raw ANSYS exports | per-trajectory folders | *(coming soon)* |
+| coarse | `coarse_1500_train_val.h5` (+ `_meta.json`), `coarse_1500_explicit.h5`, `coarse_1500_ranges.h5` | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
+| medium | same pattern | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
+| fine | same pattern | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
+| raw ANSYS exports | per-trajectory folders | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
 
 Place each mesh in its own folder:
 

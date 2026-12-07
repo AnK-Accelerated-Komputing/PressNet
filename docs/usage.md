@@ -1,0 +1,88 @@
+# Step-by-step usage guide
+
+This guide takes you from a clean machine to a rolled-out, evaluated PressNet++ prediction. Every command is run from the repository root unless stated otherwise.
+
+## 1. Install
+
+```bash
+git clone -b pressnet-plusplus https://github.com/AnK-Accelerated-Komputing/PressNet.git PressNet-plusplus
+cd PressNet-plusplus
+conda env create -f environment.yml && conda activate pressnet_pp
+```
+
+A CUDA GPU is recommended; the code also runs on CPU, slowly. See the README for PyTorch Geometric and the optional farthest-point-sampling extension.
+
+## 2. Download data and checkpoints
+
+Open the shared Drive folder (link in the README) and download:
+
+| What | Drive path | Put it in |
+|---|---|---|
+| Checkpoints (one best per stage) | `PressNet++_release/checkpoints/<mesh>/<model>/stage{1,2,3}` | `checkpoints/` (same sub-paths) |
+| Coarse dataset | `PressNet++_release/datasets/coarse/` | `datasets/data/coarse/` |
+| Medium / fine dataset | `.../datasets/medium/`, `.../datasets/fine/` | `datasets/data/medium/`, `datasets/data/fine/` |
+| Raw ANSYS exports (optional) | `.../datasets/raw_ansys/` | anywhere, only needed to regenerate HDF5 |
+
+Dataset file names and what each split contains: [datasets/README.md](../datasets/README.md). Start with the **coarse** mesh: the files are smaller and every model has checkpoints for it.
+
+## 3. Check the data
+
+```bash
+python tutorials/inspect_h5.py datasets/data/coarse/coarse_1500_test.h5 --plot
+```
+
+You should see the trajectory count (33 for `test`), node and cell counts per trajectory and the three stages of the 1500-step cycle.
+
+## 4. Roll out a trained model
+
+```bash
+cd surrogateAI
+python inference.py --config ../configs/inference/transolver_coarse.json \
+    --data ../datasets/data/coarse/coarse_1500_train_val.h5 --split val \
+    --out ../outputs/transolver_coarse/val --evaluate
+```
+
+- `--config` names the three stage checkpoints, the architecture and any per-stage settings (`stage_params`).
+- `--data` + `--split` choose the trajectories: `train_val` file with `--split val` for the 35 in-distribution validation trajectories, the `*_explicit.h5` file (extrapolation) or `*_ranges.h5` file (unseen shapes) with `--split test`.
+- Any config value can be overridden on the command line (`--stage1_ckpt`, `--stage2_ckpt`, `--stage3_ckpt`, `--core_model`).
+- `--one_step` feeds the ground truth at every step instead of the model's own prediction.
+
+Outputs in `--out`: `rollout_stage_{1,2,3}.pkl`, `concatenated_rollout_all.pkl` (the full 0 to 15 s trajectory), `rollout_info.json` (timings) and, with `--evaluate`, `evaluation/journal_metrics_summary.json` with mean and standard deviation of nMAE and nRMSE for y-displacement and stress.
+
+## 5. Evaluate all three splits at once
+
+```bash
+bash scripts/evaluate_all_splits.sh transolver coarse
+```
+
+## 6. Look at the result
+
+```bash
+cd surrogateAI
+python -m utilities.animate_compare --rollout ../outputs/transolver_coarse/val/concatenated_rollout_all.pkl \
+    --out ../outputs/gifs --index 0 --key stress
+```
+
+For ParaView figures and the Transolver slice analysis see [tools/](../tools/) and [reproducing_paper.md](reproducing_paper.md).
+
+## 7. Train your own
+
+```bash
+bash scripts/train_all_stages.sh transolver coarse        # press, dwell and release networks
+STAGES="4" bash scripts/train_all_stages.sh transolver coarse   # monolithic baseline
+```
+
+Training settings live in `configs/train/<model>.json`. Then create an inference config that points to your new stage folders (copy one from `configs/inference/`).
+
+## 8. Use your own geometry
+
+Generate HDF5 files from your own ANSYS runs with [tutorials/generate_data.md](../tutorials/generate_data.md). The staged networks need trajectories of 1500 steps (dt 0.01 s) with the same HDF5 layout.
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| `Data file not found` | path given to `--data` is wrong; check `datasets/data/<mesh>/` |
+| Shape mismatch while loading a checkpoint | the config does not match the architecture settings the checkpoint was trained with; use the shipped config for that checkpoint (`stage_params`) |
+| `weights_only` / unpickling error | run from `surrogateAI/` so the `models` package is importable; only load checkpoints you trust |
+| CUDA out of memory | the fine mesh needs a large GPU; use the coarse files first |

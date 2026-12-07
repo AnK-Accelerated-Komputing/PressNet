@@ -6,8 +6,8 @@ PressNet++ extends the [PressNet](https://github.com/AnK-Accelerated-Komputing/P
 | | |
 |---|---|
 | Paper | *(link to be added on publication)* |
-| Dataset | *(Google Drive link coming soon)*, see [datasets/README.md](datasets/README.md) |
-| Checkpoints | *(Google Drive link coming soon)*, see [checkpoints/README.md](checkpoints/README.md) |
+| Dataset | [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/datasets`), see [datasets/README.md](datasets/README.md) |
+| Checkpoints | [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/checkpoints`), see [checkpoints/README.md](checkpoints/README.md) |
 
 ## Current progress
 - [x] Staged training and inference pipeline (press / dwell / release) for five architectures
@@ -16,8 +16,8 @@ PressNet++ extends the [PressNet](https://github.com/AnK-Accelerated-Komputing/P
 - [x] ANSYS to HDF5 data generation code
 - [x] Visualisation: GIFs, ParaView rendering, Transolver slice analysis
 - [ ] Temperature network training / inference code (to be added)
-- [ ] Dataset download link
-- [ ] Checkpoint download links
+- [x] Dataset on Google Drive
+- [x] Checkpoints on Google Drive
 
 ## Method in one picture
 
@@ -192,7 +192,7 @@ Details: [tools/slice_visualisation/README.md](tools/slice_visualisation/README.
 
 ## Reproducing the paper
 
-[docs/reproducing_paper.md](docs/reproducing_paper.md) maps every table and figure (benchmark, staged vs monolithic, ablations, extrapolation and unseen shapes, one-step vs rolled-out, mesh transfer, timing, slice analysis) to the command that produces it.
+New here? Follow the [step-by-step usage guide](docs/usage.md). [docs/reproducing_paper.md](docs/reproducing_paper.md) maps every table and figure (benchmark, staged vs monolithic, ablations, extrapolation and unseen shapes, one-step vs rolled-out, mesh transfer, timing, slice analysis) to the command that produces it.
 
 ## Citation
 

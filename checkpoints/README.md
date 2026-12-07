@@ -6,14 +6,14 @@ One checkpoint per (mesh, architecture, stage). A staged model is the set of its
 
 | Mesh | Architecture | Press / Dwell / Release | Monolithic |
 |---|---|---|---|
-| coarse | GCN | *(coming soon)* | n/a |
-| coarse | Reg-DGCNN | *(coming soon)* | *(coming soon)* |
-| coarse | MeshGraphNet | *(coming soon)* | *(coming soon)* |
-| coarse | Dilated-DGCNN | *(coming soon)* | *(coming soon)* |
-| coarse | Transolver | *(coming soon)* | *(coming soon)* |
-| fine | GCN, Reg-DGCNN, MeshGraphNet, Dilated-DGCNN, Transolver | *(coming soon)* | not trained |
+| coarse | GCN | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) | n/a |
+| coarse | Reg-DGCNN | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
+| coarse | MeshGraphNet | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
+| coarse | Dilated-DGCNN | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
+| coarse | Transolver | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
+| fine | GCN, Reg-DGCNN, MeshGraphNet, Dilated-DGCNN, Transolver | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) | not trained |
 
-All-in-one archive: *(coming soon)*
+All-in-one archive: [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing)
 
 ## Layout
 
