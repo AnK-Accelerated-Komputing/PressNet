@@ -22,8 +22,14 @@ from collections import OrderedDict
 import functools
 import torch
 from torch import nn as nn
-import torch_scatter
-from torch_scatter.composite import scatter_softmax
+try:
+    import torch_scatter
+except ImportError:  # no wheel for this PyTorch build: use the built-in fallback
+    from utilities import scatter_compat as torch_scatter
+try:
+    from torch_scatter.composite import scatter_softmax
+except ImportError:
+    from utilities.scatter_compat import scatter_softmax
 import torch.nn.functional as F
 
 EdgeSet = collections.namedtuple('EdgeSet', ['name', 'features', 'senders',

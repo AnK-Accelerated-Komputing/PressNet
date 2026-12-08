@@ -8,7 +8,10 @@ from torch import nn as nn
 from utilities import common
 from models import normalization, encode_process_decode, gcn, regDGCNN_seg, regpointnet_seg, transolver, dilated_dgcnn
 
-import torch_scatter
+try:
+    import torch_scatter
+except ImportError:  # no wheel for this PyTorch build: use the built-in fallback
+    from utilities import scatter_compat as torch_scatter
 from torch_geometric.data import Data
 
 

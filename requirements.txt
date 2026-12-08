@@ -14,3 +14,6 @@ trimesh
 meshio
 pyvista
 wandb
+
+# optional: torch-scatter (faster scatter ops; a built-in pure-PyTorch fallback is used when it is not installed)
+# optional: mlflow (only used to attach evaluation plots to an active MLflow run)

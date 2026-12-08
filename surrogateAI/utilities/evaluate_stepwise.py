@@ -16,7 +16,19 @@ import matplotlib.patches as patches
 import time
 from PIL import Image
 import json
-import mlflow  # --- ADDED MLFLOW IMPORT ---
+try:
+    import mlflow
+except ImportError:  # optional: only used to attach plots to an active MLflow run
+    class _NoMlflow:
+        @staticmethod
+        def active_run():
+            return None
+
+        @staticmethod
+        def log_artifact(*args, **kwargs):
+            pass
+
+    mlflow = _NoMlflow()
 
 def load_pkl_file(file_path):
     # Use torch.load instead of pickle.load for files saved with torch.save
