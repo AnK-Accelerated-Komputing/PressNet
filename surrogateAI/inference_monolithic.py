@@ -62,11 +62,15 @@ def load_model(core_model, checkpoint_dir):
     raise FileNotFoundError(f"No best/epoch checkpoint found in {checkpoint_dir}")
 
 
-def inference(checkpoint_dir, data_path, rollout_dir, core_model, split='val', teacher_forcing=False):
+def inference(checkpoint_dir, data_path, rollout_dir, core_model, split='val', teacher_forcing=False, traj_range=None):
     os.makedirs(rollout_dir, exist_ok=True)
 
     # stage=4 -> the whole trajectory, not one motion regime
     dataset = TrajectoryDataset(data_path, split=split, stage=4)
+    if traj_range:  # optional trajectory window for low-memory runs
+        from torch.utils.data import Subset
+        lo, hi = traj_range[0], (traj_range[1] if traj_range[1] is not None else len(dataset))
+        dataset = Subset(dataset, list(range(lo, min(hi, len(dataset)))))
     loader = DataLoader(dataset, batch_size=1, shuffle=False)
     model = load_model(core_model, checkpoint_dir)
 
@@ -108,9 +112,12 @@ def main():
     parser.add_argument('--split', default='val', choices=['val', 'test'])
     parser.add_argument('--out', required=True, help='Output directory')
     parser.add_argument('--one_step', action='store_true', help='One-step protocol (ground truth fed every step)')
+    parser.add_argument('--traj_start', type=int, default=0, help='First trajectory index to roll out')
+    parser.add_argument('--traj_end', type=int, default=None, help='Stop before this trajectory index (default: all)')
     args = parser.parse_args()
 
-    inference(args.checkpoint, args.data, args.out, args.core_model, args.split, args.one_step)
+    rng = (args.traj_start, args.traj_end) if (args.traj_start or args.traj_end is not None) else None
+    inference(args.checkpoint, args.data, args.out, args.core_model, args.split, args.one_step, traj_range=rng)
 
 
 if __name__ == '__main__':
