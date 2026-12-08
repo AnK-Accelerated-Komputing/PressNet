@@ -49,6 +49,7 @@ Hyperparameters used in the paper:
 - **Rolled-out** (default): each step consumes the model's own previous prediction; stage k+1 starts from the predicted end state of stage k.
 - **One-step** (`--one_step`): the ground-truth state is fed at every step; only the single learned update is scored.
 - Die/handle nodes are never predicted: their positions are overwritten from the prescribed tool motion at every step.
+- **Low-memory runs**: a rollout keeps every trajectory in RAM (about 0.2 GB each on the coarse mesh). On a small machine roll out windows of the split with `--traj_start`/`--traj_end` (e.g. `0 5`, `5 10`, ...) and merge the per-trajectory metrics afterwards with `python -m utilities.merge_metrics --chunks out/c0/evaluation out/c1/evaluation ... --out out/merged`. The merged mean and standard deviation are identical to a single full run.
 
 Rollout pickles hold, per trajectory: `pred_pos`, `gt_pos`, `pred_stress`, `gt_stress`, `mesh_pos`, `cells`, `node_type`, `cur_positions`, `cur_velocities`.
 
@@ -57,6 +58,7 @@ Rollout pickles hold, per trajectory: `pred_pos`, `gt_pos`, `pred_stress`, `gt_s
 | Module | Purpose |
 |---|---|
 | `evaluate_metrics` | pooled nMAE / nRMSE (y-displacement, stress) -> `journal_metrics_summary.json`, step-wise curves |
+| `merge_metrics` | merge `per_trajectory_metrics.json` of several `--traj_start/--traj_end` chunks into one summary |
 | `evaluate_metrics_xyz` | same per displacement component (x, y, z) and stress |
 | `evaluate_stepwise` | per-trajectory step-averaged nRMSE -> `stepwise_metrics.json` (input of `plot_boxplots`) |
 | `plot_boxplots` | box plots of step-wise nRMSE across runs (ablation figures) |

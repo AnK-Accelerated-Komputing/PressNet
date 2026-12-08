@@ -86,3 +86,5 @@ Generate HDF5 files from your own ANSYS runs with [tutorials/generate_data.md](.
 | Shape mismatch while loading a checkpoint | the config does not match the architecture settings the checkpoint was trained with; use the shipped config for that checkpoint (`stage_params`) |
 | `weights_only` / unpickling error | run from `surrogateAI/` so the `models` package is importable; only load checkpoints you trust |
 | CUDA out of memory | the fine mesh needs a large GPU; use the coarse files first |
+| Process killed / system out of memory during a rollout | the full split is held in RAM; roll out windows with `--traj_start`/`--traj_end` and merge with `python -m utilities.merge_metrics` (see surrogateAI/README) |
+| `ModuleNotFoundError: torch_scatter` | not needed any more: a built-in fallback is used; install `torch-scatter` only for a small speed-up |
