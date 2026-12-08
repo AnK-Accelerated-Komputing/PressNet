@@ -263,6 +263,14 @@ def obtain_infer_traj(inference_config, checkpoint_path_1, checkpoint_path_2, ch
     ds2 = TrajectoryDataset(val_file_path, split=split_type, stage=2)
     ds3 = TrajectoryDataset(val_file_path, split=split_type, stage=3)
 
+    # optional trajectory window (keeps memory low on small machines; metrics can be merged afterwards)
+    rng = inference_config.get('traj_range')
+    if rng:
+        from torch.utils.data import Subset
+        lo, hi = rng[0], (rng[1] if rng[1] is not None else len(ds1))
+        sel = list(range(lo, min(hi, len(ds1))))
+        ds1, ds2, ds3 = Subset(ds1, sel), Subset(ds2, sel), Subset(ds3, sel)
+
     # shuffle=False is MANDATORY to align trajectories across stages
     loader1 = DataLoader(ds1, batch_size=1, shuffle=False)
     loader2 = DataLoader(ds2, batch_size=1, shuffle=False)
@@ -440,7 +448,7 @@ def concat_trajectories(trajectories1, trajectories2, trajectories3):
 
 def inference(checkpoint_path_1, checkpoint_path_2, checkpoint_path_3, val_file_path, rollout_dir, continuous=True,
               evaluate=False, animation=False, split_type='val', core_model='encode_process_decode',
-              teacher_forcing=False, stage_params=None):
+              teacher_forcing=False, stage_params=None, traj_range=None):
     """
     Complete inference pipeline for 3-stage press simulation.
 
@@ -459,6 +467,7 @@ def inference(checkpoint_path_1, checkpoint_path_2, checkpoint_path_3, val_file_
         'mode': 'all',
         'core_model': core_model,
         'stage_params': stage_params,
+        'traj_range': traj_range,
         'aggregator': 'sum',
         'steps': 16,
         'attention': False
@@ -568,6 +577,8 @@ def build_parser():
                         help='One-step protocol: feed ground truth at every step (no error accumulation, no stage hand-off)')
     parser.add_argument('--no_continuous', action='store_true',
                         help='Do not hand the predicted end state of a stage to the next one (score stages independently)')
+    parser.add_argument('--traj_start', type=int, default=0, help='First trajectory index to roll out')
+    parser.add_argument('--traj_end', type=int, default=None, help='Stop before this trajectory index (default: all)')
     parser.add_argument('--evaluate', action='store_true', help='Compute nMAE / nRMSE summaries after inference')
     parser.add_argument('--animation', action='store_true', help='Render GIF comparisons (needs plotly + kaleido)')
     return parser
@@ -607,6 +618,7 @@ def main():
         core_model=core_model,
         teacher_forcing=args.one_step,
         stage_params=cfg.get('stage_params'),
+        traj_range=(args.traj_start, args.traj_end) if (args.traj_start or args.traj_end is not None) else None,
     )
 
 

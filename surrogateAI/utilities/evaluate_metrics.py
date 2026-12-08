@@ -242,6 +242,9 @@ def evaluate_and_generate_report(rollout_pth, output_dir):
         }
     }
 
+    with open(os.path.join(output_dir, "per_trajectory_metrics.json"), "w") as f:
+        json.dump({k: [float(x) for x in v] for k, v in collected_pooled_metrics.items()}, f, indent=2)
+
     json_path = os.path.join(output_dir, "journal_metrics_summary.json")
     with open(json_path, "w") as f:
         json.dump(final_summary, f, indent=4)
