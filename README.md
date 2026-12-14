@@ -17,7 +17,7 @@ PressNet++ extends the [PressNet](https://github.com/AnK-Accelerated-Komputing/P
 - [x] Visualisation: GIFs, ParaView rendering, Transolver slice analysis
 - [ ] Temperature network training / inference code (to be added)
 - [x] Dataset on Google Drive
-- [x] Checkpoints on Google Drive
+- [x] Coarse-mesh checkpoints on Google Drive (one per network, with SHA256SUMS)
 
 ## Method in one picture
 
@@ -115,8 +115,8 @@ pip install ./surrogateAI/pointnet2_ops_lib
 
 ## Data and checkpoints
 
-1. Download the dataset *(link coming soon)* and place the files as described in [datasets/README.md](datasets/README.md), e.g. `datasets/data/coarse/coarse_1500_train_val.h5` together with `coarse_1500_train_val_meta.json`.
-2. Download the checkpoints *(link coming soon)* and unpack them into `checkpoints/` ([layout](checkpoints/README.md)).
+1. Download the dataset from [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/datasets`) and place the files as described in [datasets/README.md](datasets/README.md), e.g. `datasets/data/coarse/coarse_1500_train_val.h5` together with `coarse_1500_train_val_meta.json`.
+2. Download the checkpoints from [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/checkpoints`, coarse mesh) and unpack them into `checkpoints/` ([layout](checkpoints/README.md)).
 
 ```bash
 python datasets/download_data.py --mesh coarse          # once the links are published
