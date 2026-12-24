@@ -6,26 +6,25 @@
 
 ## Download
 
-| Mesh | Files | Link |
-|---|---|---|
-| coarse | `coarse_1500_train_val.h5` (+ `_meta.json`), `coarse_1500_explicit.h5`, `coarse_1500_ranges.h5` | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
-| medium | same pattern | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
-| fine | same pattern | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
-| raw ANSYS exports | per-trajectory folders | [Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) |
+[Google Drive folder](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/datasets`), or `python scripts/download_release.py --data <mesh> [--splits ...]`.
 
-Place each mesh in its own folder:
+| Mesh | Files in the release | Size |
+|---|---|---|
+| coarse | `train_val`, `explicit`, `ranges`, `test` (each `.h5` + `_meta.json`) | 5.1 + 0.56 + 0.96 + 1.5 GB |
+| medium | `train_val`, `test` | 14.0 + 3.7 GB |
+| fine | `train_val`, `explicit`, `test` (the `ranges` meta is included, the `ranges.h5` is not; the unseen shapes are inside `test`) | 24.5 + 2.7 + 7.0 GB |
+| raw ANSYS exports | per-trajectory folders in `raw_ansys/` | zip files |
+
+`*_test.h5` is the union of `explicit` and `ranges` (13 + 20 = 33 trajectories). Place each mesh in its own folder (the download script does this):
 
 ```
 datasets/data/
-├── coarse/
-│   ├── coarse_1500_train_val.h5            + coarse_1500_train_val_meta.json
-│   ├── coarse_1500_explicit.h5        + coarse_1500_explicit_meta.json
-│   └── coarse_1500_ranges.h5               + coarse_1500_ranges_meta.json
-├── medium/
-└── fine/
+├── coarse/   coarse_1500_train_val.h5 (+ _meta.json), coarse_1500_explicit.h5, coarse_1500_ranges.h5, coarse_1500_test.h5
+├── medium/   medium_1500_train_val.h5, medium_1500_test.h5
+└── fine/     fine_1500_train_val.h5, fine_1500_explicit.h5, fine_1500_test.h5
 ```
 
-`python datasets/download_data.py --mesh coarse` downloads and arranges these once the links are filled in.
+The temperature data (`datasets/thermal/` on Drive) is provided for completeness; the temperature network is not released yet.
 
 ## Splits
 

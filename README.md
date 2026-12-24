@@ -1,23 +1,28 @@
 # PressNet++
 
 Code, dataset tooling and pretrained checkpoints for **PressNet++: a staged multi-model surrogate for transient press forming**.
-PressNet++ extends the [PressNet](https://github.com/AnK-Accelerated-Komputing/PressNet) benchmark (ASME IDETC/CIE 2025) from the pressing stage alone to the **complete 15 s forming cycle** (press, dwell, release), with stress prediction and a parallel temperature network.
+PressNet++ extends the [PressNet](https://github.com/AnK-Accelerated-Komputing/PressNet) benchmark (ASME IDETC/CIE 2025) from the pressing stage alone to the **complete 15 s forming cycle** (press, dwell, release), with stress prediction. (A parallel temperature network is part of the paper; its code and weights are not released yet, see the status list below.)
 
 | | |
 |---|---|
+| Try it now | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AnK-Accelerated-Komputing/PressNet/blob/pressnet-plusplus/notebooks/PressNet_PlusPlus_quickstart.ipynb) one-click tutorial: download a released model, roll it out, read the metrics |
 | Paper | *(link to be added on publication)* |
 | Dataset | [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/datasets`), see [datasets/README.md](datasets/README.md) |
 | Checkpoints | [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/checkpoints`), see [checkpoints/README.md](checkpoints/README.md) |
 
-## Current progress
-- [x] Staged training and inference pipeline (press / dwell / release) for five architectures
-- [x] Monolithic single-network baseline
-- [x] Evaluation: one-step and rolled-out nMAE / nRMSE, step-wise curves, per-component errors
-- [x] ANSYS to HDF5 data generation code
-- [x] Visualisation: GIFs, ParaView rendering, Transolver slice analysis
-- [ ] Temperature network training / inference code (to be added)
-- [x] Dataset on Google Drive
-- [x] Coarse-mesh checkpoints on Google Drive (one per network, with SHA256SUMS)
+## Status of this release
+
+| Component | Status |
+|---|---|
+| Staged training and inference (press / dwell / release), five architectures | released, tested |
+| Monolithic single-network baseline | released, tested |
+| Evaluation (one-step and rolled-out nMAE / nRMSE, step-wise curves, per-component errors) | released, tested |
+| Dataset: coarse, medium, fine meshes + raw ANSYS exports | on Google Drive (see [datasets/README.md](datasets/README.md) for the exact file list) |
+| Checkpoints: coarse mesh, all five architectures; monolithic for MeshGraphNet and Transolver | on Google Drive, checksummed, evaluated with this code ([checkpoints/README.md](checkpoints/README.md)) |
+| Checkpoints: medium / fine mesh | not released yet |
+| Temperature network (training, inference, checkpoints) | not released yet |
+| Reg-DGCNN and Dilated-DGCNN weights | released, but their errors are higher than the paper tables (see below) |
+| ANSYS to HDF5 data generation code, visualisation tools | released |
 
 ## Method in one picture
 
@@ -31,7 +36,7 @@ A press-forming cycle contains three physically different regimes. Instead of on
 | 1 | Press | 0 to 5 s | 1 to 500 |
 | 2 | Dwell | 5 to 10 s | 501 to 1000 |
 | 3 | Release (spring-back) | 10 to 15 s | 1001 to 1500 |
-| T | Temperature (parallel) | 0 to 15 s | 1 to 1500 |
+| T | Temperature (parallel, not released yet) | 0 to 15 s | 1 to 1500 |
 
 Every network is an autoregressive one-step simulator trained on every third solver step (skip-3, so one network call advances 0.03 s). The loss is a masked MSE on the normalised displacement increment plus the normalised von Mises stress of the blank nodes.
 
@@ -47,19 +52,19 @@ Every network is an autoregressive one-step simulator trained on every third sol
 | `dilated_dgcnn` | Dilated-DGCNN | graph |
 | `transolver` | Transolver | transformer |
 
-### Headline results (in-distribution, rolled-out, staged, overall 0 to 15 s)
+### Results
 
-Values as reported in the manuscript; see the paper for standard deviations and the other splits.
+**Paper** (in-distribution, rolled-out, staged, overall 0 to 15 s) next to what the **released checkpoints** give with this repository (35 validation trajectories, [how to reproduce](docs/usage.md)):
 
-| Model | y-displacement nRMSE | Stress nRMSE |
+| Model | Paper y / stress nRMSE | Released checkpoints, y / stress nRMSE |
 |---|---|---|
-| GCN | 14.74 % | 14.65 % |
-| Reg-DGCNN | 4.70 % | 4.51 % |
-| MeshGraphNet | 6.87 % | 5.56 % |
-| Dilated-DGCNN | 5.30 % | 5.24 % |
-| Transolver | **3.20 %** | 4.51 % |
+| GCN | 14.74 % / 14.65 % | 14.74 % / 14.64 % |
+| Reg-DGCNN | 4.70 % / 4.51 % | 5.63 % / 5.01 % |
+| MeshGraphNet | 6.87 % / 5.56 % | 6.87 % / 5.56 % |
+| Dilated-DGCNN | 5.30 % / 5.24 % | 15.22 % / 6.83 % |
+| Transolver | **3.20 %** / 4.51 % | 3.20 % / 4.51 % |
 
-For Transolver on the coarse mesh the staged formulation lowers the rolled-out y-displacement nRMSE from 6.57 % (monolithic) to 3.20 %. On unseen die shapes MeshGraphNet is far more robust than Transolver (9.47 % vs 54.76 %).
+GCN, MeshGraphNet and Transolver reproduce the paper values. For Reg-DGCNN and Dilated-DGCNN the released weights are the closest checkpoints we could recover and do not reach the paper numbers; retrain with `configs/train/` (stage settings in `configs/inference/`) to reproduce those two rows. Held-out splits and one-step results of the released weights are listed in [checkpoints/README.md](checkpoints/README.md); the paper reports 6.57 % rolled-out y nRMSE for monolithic Transolver, the released monolithic checkpoint gives 9.97 %.
 
 ## Repository structure
 
@@ -70,12 +75,14 @@ PressNet-plusplus/
 ├── configs/
 │   ├── train/                           # one JSON per architecture (paper hyperparameters)
 │   └── inference/                       # three stage checkpoints per architecture and mesh
+├── notebooks/
+│   └── PressNet_PlusPlus_quickstart.ipynb   # Colab tutorial
 ├── datasets/
-│   ├── README.md                        # HDF5 layout, splits, download links
-│   ├── download_data.py
+│   ├── README.md                        # HDF5 layout, splits, file list
+│   ├── release_files.json               # Drive ids / sizes used by scripts/download_release.py
 │   └── data_gen/                        # raw ANSYS export -> HDF5 + meta JSON
 ├── checkpoints/
-│   └── README.md                        # download links and expected layout
+│   └── README.md                        # layout, provenance, measured results
 ├── surrogateAI/
 │   ├── README.md                        # detailed CLI reference
 │   ├── train.py                         # train one stage network (or the monolithic baseline)
@@ -85,6 +92,7 @@ PressNet-plusplus/
 │   ├── utilities/                       # dataset, rollout, metrics, plots, GIFs
 │   └── pointnet2_ops_lib/               # optional CUDA farthest-point sampling
 ├── scripts/
+│   ├── download_release.py              # fetch checkpoints / dataset files from Drive
 │   ├── train_all_stages.sh
 │   └── evaluate_all_splits.sh
 ├── tools/
@@ -98,16 +106,18 @@ PressNet-plusplus/
 
 ## Installation
 
+No installation at all: open the [Colab notebook](https://colab.research.google.com/github/AnK-Accelerated-Komputing/PressNet/blob/pressnet-plusplus/notebooks/PressNet_PlusPlus_quickstart.ipynb).
+
+Locally (Python 3.10+, a CUDA GPU is recommended but not required for inference):
+
 ```bash
-git clone <this repository>
-cd PressNet-plusplus
-conda env create -f environment.yml
-conda activate pressnet_pp
+git clone --branch pressnet-plusplus https://github.com/AnK-Accelerated-Komputing/PressNet.git
+cd PressNet
+pip install torch                      # pick the build for your CUDA from https://pytorch.org
+pip install -r requirements.txt gdown
 ```
 
-`pytorch-scatter` and `torch-geometric` must match your PyTorch/CUDA build; if the conda solve fails, install PyTorch first and then follow the [PyG install guide](https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html).
-
-Optional, only for Dilated-DGCNN with fast farthest-point sampling (a slower pure-PyTorch fallback is used otherwise; needs a CUDA toolchain):
+`torch-scatter` is optional: a built-in pure-PyTorch fallback is used when it is not installed. A conda environment is also provided (`conda env create -f environment.yml`). Optional, only for Dilated-DGCNN with fast farthest-point sampling (a slower pure-PyTorch fallback is used otherwise; needs a CUDA toolchain):
 
 ```bash
 pip install ./surrogateAI/pointnet2_ops_lib
@@ -115,12 +125,16 @@ pip install ./surrogateAI/pointnet2_ops_lib
 
 ## Data and checkpoints
 
-1. Download the dataset from [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/datasets`) and place the files as described in [datasets/README.md](datasets/README.md), e.g. `datasets/data/coarse/coarse_1500_train_val.h5` together with `coarse_1500_train_val_meta.json`.
-2. Download the checkpoints from [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/checkpoints`, coarse mesh) and unpack them into `checkpoints/` ([layout](checkpoints/README.md)).
+Everything is in one public Drive folder: [PressNet++_release](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`datasets/`, `checkpoints/`, with a `README.md` and `SHA256SUMS`). The script below fetches exactly the files you need and puts them where the configs expect them (existing files are skipped):
 
 ```bash
-python datasets/download_data.py --mesh coarse          # once the links are published
+python scripts/download_release.py --checkpoints transolver              # one model, 3 stage networks (+ monolithic), ~45 MB
+python scripts/download_release.py --checkpoints all                     # every released network, ~110 MB
+python scripts/download_release.py --data coarse --splits explicit       # 13 extrapolation trajectories, ~0.55 GB
+python scripts/download_release.py --data coarse                         # all coarse files, ~8 GB
 ```
+
+Layouts: [checkpoints/README.md](checkpoints/README.md) and [datasets/README.md](datasets/README.md). If Drive reports an exceeded download quota for a large file, retry later or download it by hand from the folder.
 
 ## Quick start: roll out a trained model
 
@@ -225,4 +239,4 @@ and the PressNet dataset:
 
 ## License
 
-*(to be added)*
+*(to be added by the authors before publication)*

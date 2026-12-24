@@ -2,28 +2,39 @@
 
 This guide takes you from a clean machine to a rolled-out, evaluated PressNet++ prediction. Every command is run from the repository root unless stated otherwise.
 
+## Fastest way: the Colab notebook
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AnK-Accelerated-Komputing/PressNet/blob/pressnet-plusplus/notebooks/PressNet_PlusPlus_quickstart.ipynb) walks through steps 1, 2 and 4 below in the browser (clone, download one released model and the 13-trajectory extrapolation file, roll out, read the metrics).
+
 ## 1. Install
 
 ```bash
 git clone -b pressnet-plusplus https://github.com/AnK-Accelerated-Komputing/PressNet.git PressNet-plusplus
 cd PressNet-plusplus
-conda env create -f environment.yml && conda activate pressnet_pp
+pip install torch                      # build for your CUDA, see https://pytorch.org
+pip install -r requirements.txt gdown
 ```
 
-A CUDA GPU is recommended; the code also runs on CPU, slowly. See the README for PyTorch Geometric and the optional farthest-point-sampling extension.
+A CUDA GPU is recommended; the code also runs on CPU, slowly. `torch-scatter` is optional (built-in fallback). A conda file is available too: `conda env create -f environment.yml`. See the README for the optional farthest-point-sampling extension.
 
 ## 2. Download data and checkpoints
 
-Open the shared Drive folder (link in the README) and download:
+```bash
+python scripts/download_release.py --checkpoints all                  # released networks, ~110 MB
+python scripts/download_release.py --data coarse --splits explicit    # smallest test file, ~0.55 GB
+python scripts/download_release.py --data coarse                      # all coarse files, ~8 GB
+```
+
+The files come from the public Drive folder (link in the README) and are placed in `checkpoints/` and `datasets/data/<mesh>/`; you can also download them by hand from the folder:
 
 | What | Drive path | Put it in |
 |---|---|---|
-| Checkpoints (one best per stage) | `PressNet++_release/checkpoints/<mesh>/<model>/stage{1,2,3}` | `checkpoints/` (same sub-paths) |
+| Checkpoints (one per network, coarse mesh) | `PressNet++_release/checkpoints/coarse/<model>/stage{1,2,3}` | `checkpoints/coarse/...` |
 | Coarse dataset | `PressNet++_release/datasets/coarse/` | `datasets/data/coarse/` |
 | Medium / fine dataset | `.../datasets/medium/`, `.../datasets/fine/` | `datasets/data/medium/`, `datasets/data/fine/` |
 | Raw ANSYS exports (optional) | `.../datasets/raw_ansys/` | anywhere, only needed to regenerate HDF5 |
 
-Dataset file names and what each split contains: [datasets/README.md](../datasets/README.md). Start with the **coarse** mesh: the files are smaller and every model has checkpoints for it.
+Dataset file names and what each split contains: [datasets/README.md](../datasets/README.md). Start with the **coarse** mesh: the files are smaller and all released checkpoints are for it (medium and fine checkpoints are not released yet).
 
 ## 3. Check the data
 
