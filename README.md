@@ -7,8 +7,8 @@ PressNet++ extends the [PressNet](https://github.com/AnK-Accelerated-Komputing/P
 |---|---|
 | Try it now | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AnK-Accelerated-Komputing/PressNet/blob/pressnet-plusplus/notebooks/PressNet_PlusPlus_quickstart.ipynb) one-click tutorial: download a released model, roll it out, read the metrics |
 | Paper | *(link to be added on publication)* |
-| Dataset | [Google Drive](https://drive.google.com/drive/folders/1uM7avSw1_Ah34AjE-eqrxCvSyziz-8pX?usp=sharing) (`PressNet++_release/datasets`), see [datasets/README.md](datasets/README.md) |
-| Checkpoints | [Google Drive](https://drive.google.com/drive/folders/1uM7avSw1_Ah34AjE-eqrxCvSyziz-8pX?usp=sharing) (`PressNet++_release/checkpoints`), see [checkpoints/README.md](checkpoints/README.md) |
+| Dataset | [Google Drive](https://drive.google.com/drive/folders/1bg84cJDI-JheQmmEUm2vOapzYo0dRI91?usp=sharing) (`PressNet++_release/datasets`), see [datasets/README.md](datasets/README.md) |
+| Checkpoints | [Google Drive](https://drive.google.com/drive/folders/1bg84cJDI-JheQmmEUm2vOapzYo0dRI91?usp=sharing) (`PressNet++_release/checkpoints`), see [checkpoints/README.md](checkpoints/README.md) |
 
 ## Status of this release
 
@@ -122,7 +122,7 @@ pip install ./surrogateAI/pointnet2_ops_lib
 
 ## Data and checkpoints
 
-Everything is in one public Drive folder: [PressNet++_release](https://drive.google.com/drive/folders/1uM7avSw1_Ah34AjE-eqrxCvSyziz-8pX?usp=sharing) (`datasets/`, `checkpoints/`, with a `README.md` and `SHA256SUMS`). The script below fetches exactly the files you need and puts them where the configs expect them (existing files are skipped):
+Everything is in one public Drive folder: [PressNet++_release](https://drive.google.com/drive/folders/1bg84cJDI-JheQmmEUm2vOapzYo0dRI91?usp=sharing) (`datasets/`, `checkpoints/`, with a `README.md` and `SHA256SUMS`). The script below fetches exactly the files you need and puts them where the configs expect them (existing files are skipped):
 
 ```bash
 python scripts/download_release.py --checkpoints transolver              # one model, 3 stage networks, ~45 MB

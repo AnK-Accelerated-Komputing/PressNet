@@ -6,7 +6,7 @@
 
 ## Download
 
-[Google Drive folder](https://drive.google.com/drive/folders/1uM7avSw1_Ah34AjE-eqrxCvSyziz-8pX?usp=sharing) (`PressNet++_release/datasets`), or `python scripts/download_release.py --data <mesh> [--splits ...]`.
+[Google Drive folder](https://drive.google.com/drive/folders/1bg84cJDI-JheQmmEUm2vOapzYo0dRI91?usp=sharing) (`PressNet++_release/datasets`), or `python scripts/download_release.py --data <mesh> [--splits ...]`.
 
 | Mesh | Files in the release | Size |
 |---|---|---|

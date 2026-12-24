@@ -1,394 +1,394 @@
 {
  "checkpoints/CHECKPOINTS.md": {
-  "id": "12YxwV3g_mPCBRaXmDOGM70eG65OwVvkR",
-  "size": 2344
+  "id": "1aGtHnrrv6oQWpv64tTQZpY4160xnTWz1",
+  "size": 2154
  },
  "checkpoints/SHA256SUMS": {
-  "id": "1YzCg7C3FMOLFtftdKW972n1jSwjB5dPr",
-  "size": 18282
+  "id": "1fMeR6DlI4quAgciN9Qd4s080crV7caHh",
+  "size": 10254
  },
  "checkpoints/coarse/gcn/stage1/best_epoch_checkpoint.pth": {
-  "id": "1ubRC2qcIDGHeIAD5UQD3LcZeZjqeFHuX",
+  "id": "1QvDtWGSGkQQAaswp0_6Z5gEyNGFH24u_",
   "size": 1345
  },
  "checkpoints/coarse/gcn/stage1/best_model_checkpoint_learned_model.pth": {
-  "id": "1nlAoOSN1zqFRjBUTS4urjZZFDQdKRTNu",
+  "id": "1_vlzWXeXv3Fj6vz9qD8lmz9pbUcZfzi5",
   "size": 964525
  },
  "checkpoints/coarse/gcn/stage1/best_model_checkpoint_mesh_edge_normalizer.pth": {
-  "id": "1rpZ-dKEP58R70PFQAbkzQhJut6rhTjtz",
+  "id": "1hKscdifgj9TwZ25AEHVKdjLA8NIgeehl",
   "size": 3930
  },
  "checkpoints/coarse/gcn/stage1/best_model_checkpoint_node_dynamic_normalizer.pth": {
-  "id": "1KaEltvBCrSF3wDH5CFKmPoCpUY2teVqn",
+  "id": "14ulKw1X-y405KBbwtp6SBwMeRbW5ymCZ",
   "size": 3835
  },
  "checkpoints/coarse/gcn/stage1/best_model_checkpoint_node_normalizer.pth": {
-  "id": "1trni75CMaQ3ds6s2uUV1bvrEdUbq2QWf",
+  "id": "1Q_MIJI04RVFAmi87fdyglYXF8MxrVuP6",
   "size": 3747
  },
  "checkpoints/coarse/gcn/stage1/best_model_checkpoint_output_normalizer.pth": {
-  "id": "1FZz6rkAeZBbNUI8vaXuNs4hvVsctTJsV",
+  "id": "1L2y1ywtxwKPJJ2DPC85SAEmuZ58hQaeU",
   "size": 3769
  },
  "checkpoints/coarse/gcn/stage1/best_model_checkpoint_stress_output_normalizer.pth": {
-  "id": "1kwJgbGgshmVNkSitKynmLLUYy03XljC7",
+  "id": "1ZWXYWJE5MZURsFMBz1g0NNz3oQfQNCu6",
   "size": 3846
  },
  "checkpoints/coarse/gcn/stage1/best_model_checkpoint_world_edge_normalizer.pth": {
-  "id": "1dlQEBBTM5MpwxKxWTuSQNevpOFCnDVkM",
+  "id": "1ATnl9wd62O5IR5VO7RDBAWcRcKd0gHS1",
   "size": 3813
  },
  "checkpoints/coarse/gcn/stage2/best_epoch_checkpoint.pth": {
-  "id": "1EmF8vE6lqQQHpr4zj1s8hTmdh1NtYnkv",
+  "id": "14fx2i0TXo7PH4X_wYgOrsHMU1T4ER01J",
   "size": 1345
  },
  "checkpoints/coarse/gcn/stage2/best_model_checkpoint_learned_model.pth": {
-  "id": "1znz3i2O8hp2lAJGPL8L3Ef-tzgUXDb0w",
+  "id": "1KoQp7FuCFvD3byQqRJv2JXGF7k_fzX4J",
   "size": 964525
  },
  "checkpoints/coarse/gcn/stage2/best_model_checkpoint_mesh_edge_normalizer.pth": {
-  "id": "1BeuWOHb4F1o2nZ4xvDJZfsItGo4o-JUt",
+  "id": "16S_lnr6PCx1QJxYJzBFUwqN1hBV1h8c_",
   "size": 3930
  },
  "checkpoints/coarse/gcn/stage2/best_model_checkpoint_node_dynamic_normalizer.pth": {
-  "id": "1V5K0JpFLq2qPVoYWHa7XB46CRQ4grXl2",
+  "id": "1wP1EyMlgNBfp4xefBCC8vh6KDL364aOW",
   "size": 3835
  },
  "checkpoints/coarse/gcn/stage2/best_model_checkpoint_node_normalizer.pth": {
-  "id": "1lC3br4gcjLTYN6KyeyIgEqBRRgMi6waN",
+  "id": "1FpE103Qg5Naznx8pohiDJn_gYQW_mZ_G",
   "size": 3747
  },
  "checkpoints/coarse/gcn/stage2/best_model_checkpoint_output_normalizer.pth": {
-  "id": "1KU8HJDwrs48Vv19-JcWvOPCJo9MxQpah",
+  "id": "1pHJMKBNnVhBr4rDUoxGikDlYYddmnhjx",
   "size": 3769
  },
  "checkpoints/coarse/gcn/stage2/best_model_checkpoint_stress_output_normalizer.pth": {
-  "id": "1kphFoLk3GTNhSv8L-Yt-BIcNcPwtZLG-",
+  "id": "1zqnbdBXHoVLc3YA65knyOtphAV-1fLtk",
   "size": 3846
  },
  "checkpoints/coarse/gcn/stage2/best_model_checkpoint_world_edge_normalizer.pth": {
-  "id": "1j29i4929Kf-DChin2NhsOXgY7mXKSk0z",
+  "id": "1Vf5tZeXoGoZUP4gRpfGs-x34ibXhcYL_",
   "size": 3813
  },
  "checkpoints/coarse/gcn/stage3/best_epoch_checkpoint.pth": {
-  "id": "13HMIID-Mew91pk3c_yaWVKpQBhviYb-S",
+  "id": "1ovvER6FIFBUxsDXuNT3ghGTJwOkyYy6B",
   "size": 1345
  },
  "checkpoints/coarse/gcn/stage3/best_model_checkpoint_learned_model.pth": {
-  "id": "1bspOwe4zdBSZCHK0V5RINocmiZEPZYZn",
+  "id": "1Li2hQ7-OD5gloHQ9g71o1Setwk_NbF5U",
   "size": 964525
  },
  "checkpoints/coarse/gcn/stage3/best_model_checkpoint_mesh_edge_normalizer.pth": {
-  "id": "1PmI64d3YEsR7kvLa7aT7E1bB5SFqQs27",
+  "id": "1kaHiEIDA6nw4Tv0xIMObLKl-f90XF_mv",
   "size": 3930
  },
  "checkpoints/coarse/gcn/stage3/best_model_checkpoint_node_dynamic_normalizer.pth": {
-  "id": "155yaY4_ukqyePjUUX18MecC1Yj7ir6fA",
+  "id": "1cg3wWaVQ1OHU04sB2bHvW-ZKG6jIn3lA",
   "size": 3835
  },
  "checkpoints/coarse/gcn/stage3/best_model_checkpoint_node_normalizer.pth": {
-  "id": "1VVN-JD4qfnuoK8BGUF-ehlpGU9K1wLfo",
+  "id": "1EzZfGze9lo8D3h2cLatGDnPwNH4Q9SY5",
   "size": 3747
  },
  "checkpoints/coarse/gcn/stage3/best_model_checkpoint_output_normalizer.pth": {
-  "id": "1AA2I6IO-8YYbAwluwz43msWCV2Yv7qob",
+  "id": "1d0Ukde_BmEU5-HZpGRZkmja3KFB5pr8J",
   "size": 3769
  },
  "checkpoints/coarse/gcn/stage3/best_model_checkpoint_stress_output_normalizer.pth": {
-  "id": "1e_QnhM5i6HjY-seiJ812Je6iPvGDCwmg",
+  "id": "13CKDIweVSjcDvClqgC_wiIxo9jXNe46l",
   "size": 3846
  },
  "checkpoints/coarse/gcn/stage3/best_model_checkpoint_world_edge_normalizer.pth": {
-  "id": "1LiDSab_kF2KOTtGYjFVvnh9vOab_ljFv",
+  "id": "1OnnRxqGscKabSTLRmp7MZa9N9vP5ATH3",
   "size": 3813
  },
  "checkpoints/coarse/meshgraphnet/stage1/best_epoch_checkpoint.pth": {
-  "id": "1X4C-5ivXsfAO6cnZYOBcSbFzjFQjotS4",
+  "id": "1WKjOdbM2ezd-VpuMWDSM98h8yTk7ahHi",
   "size": 920
  },
  "checkpoints/coarse/meshgraphnet/stage1/best_info.json": {
-  "id": "1PHBXqTeFf7tNRRzGBGUQW1FFJNjlPtQS",
+  "id": "1O51ri5PEQup2J_vu6WQrkRihW7DL6pzx",
   "size": 63
  },
  "checkpoints/coarse/meshgraphnet/stage1/best_model_checkpoint_learned_model.pth": {
-  "id": "1HurmceDut4opkkTDuIQwlD_qWSY8RY1J",
+  "id": "18LeN7xm6aTY2wONiltQkd0ZoWfaOyKaC",
   "size": 5479534
  },
  "checkpoints/coarse/meshgraphnet/stage1/best_model_checkpoint_mesh_edge_normalizer.pth": {
-  "id": "1v9sYJ661T53t0hPcoYvssAUibJUZ_reX",
+  "id": "1euNaK2QuoWWd9VMMvSOjEdaaVW-wlXAX",
   "size": 3463
  },
  "checkpoints/coarse/meshgraphnet/stage1/best_model_checkpoint_node_dynamic_normalizer.pth": {
-  "id": "1wQ1a7azok5aNzxRdoNSjj1s_QMiQO84N",
+  "id": "1nR3hY2H1_mfE7EpjYZ3qSItPanVNCEYJ",
   "size": 3362
  },
  "checkpoints/coarse/meshgraphnet/stage1/best_model_checkpoint_node_normalizer.pth": {
-  "id": "1p5Uvcyl2WxN7SdcUCpwiQG1GWUwtgjfl",
+  "id": "1_X9x_CfsXb_wPafYxJIlXV6mqcMEnz7p",
   "size": 3290
  },
  "checkpoints/coarse/meshgraphnet/stage1/best_model_checkpoint_output_normalizer.pth": {
-  "id": "13U7sn5GGR8lPgUJbemTnE6yOaSFivGF3",
+  "id": "1-hZVG-p1YCTc_VdHWe1x1y1rMfiWQgdF",
   "size": 3308
  },
  "checkpoints/coarse/meshgraphnet/stage1/best_model_checkpoint_stress_output_normalizer.pth": {
-  "id": "1KKb-qNwz3hqFnPJrELpxp4eYp9i3Bx24",
+  "id": "1AKcsRaEP57cLZc1BVH1W21CRbAK5BE2G",
   "size": 3371
  },
  "checkpoints/coarse/meshgraphnet/stage1/best_model_checkpoint_world_edge_normalizer.pth": {
-  "id": "17ersA0kjkwA9EpWx7ciakTGSKoRd7UYP",
+  "id": "17Q6GgVQR0U6oOYZBmou5luI26OwtsAQ5",
   "size": 3344
  },
  "checkpoints/coarse/meshgraphnet/stage2/best_epoch_checkpoint.pth": {
-  "id": "1xhDOxkVIep070IVCatTmYbxbv81PADVA",
+  "id": "1fi2LfCaW_3Qb-nGs1N0aE8R55M9imQm3",
   "size": 1345
  },
  "checkpoints/coarse/meshgraphnet/stage2/best_info.json": {
-  "id": "1iaynvnKl7vIbFH-umCOgrfI8DiE0gzKw",
+  "id": "1uCQkk8A9e4jNz2UXPqGUNAxqteA4EvXs",
   "size": 59
  },
  "checkpoints/coarse/meshgraphnet/stage2/best_model_checkpoint_learned_model.pth": {
-  "id": "1Iw8FXRT-DLm0ymXxRk8OyNcVBifc8upb",
+  "id": "1BePX83Z-WBBE_U9NziSzJt08EFm2TLjY",
   "size": 5480947
  },
  "checkpoints/coarse/meshgraphnet/stage2/best_model_checkpoint_mesh_edge_normalizer.pth": {
-  "id": "1WjYdwG0_5Q9XVzYXK4YdUe3zJGsss7gu",
+  "id": "1cDFWvfCzDJa8Rxp2knwWYsHgyEl7j8U8",
   "size": 3930
  },
  "checkpoints/coarse/meshgraphnet/stage2/best_model_checkpoint_node_dynamic_normalizer.pth": {
-  "id": "1zK1a3n8V6NFor9WcatLtVYEus-IkUasK",
+  "id": "1xf5KPeRJ6mYv2JF-qufiwY9Xd3Dkspg5",
   "size": 3835
  },
  "checkpoints/coarse/meshgraphnet/stage2/best_model_checkpoint_node_normalizer.pth": {
-  "id": "1if8jK0t75mogybh3XJxQYnsdSkb3m0A3",
+  "id": "1ytRWz7uIK7dKpzPSElVkW7boVlAUbAg2",
   "size": 3747
  },
  "checkpoints/coarse/meshgraphnet/stage2/best_model_checkpoint_output_normalizer.pth": {
-  "id": "1jY79zP7Xdoe9Qwm5n3kUMJijp_1wcem6",
+  "id": "1WjyBvvr3VkmgdFBndPNcjgTXOQpFw2J8",
   "size": 3769
  },
  "checkpoints/coarse/meshgraphnet/stage2/best_model_checkpoint_stress_output_normalizer.pth": {
-  "id": "1JXuRfA29EM-ChUqmc7tXrXuINX1pL4Kv",
+  "id": "1D4lTlGES-ngHrFfOy8lVsuTpLZFzWLOb",
   "size": 3846
  },
  "checkpoints/coarse/meshgraphnet/stage2/best_model_checkpoint_world_edge_normalizer.pth": {
-  "id": "1Q9fcvAIwCqWna-s2kd_kdlcRoE51MvNp",
+  "id": "1Q37WoCPZgUH60aIq1zDMYFDf1geIt906",
   "size": 3813
  },
  "checkpoints/coarse/meshgraphnet/stage3/best_epoch_checkpoint.pth": {
-  "id": "14VjRV8-_eqLshqXzO0kyzmG5sZd-bGFl",
+  "id": "16kCTKPV3utv_u7hbi0w5HOFGQsYlLQmg",
   "size": 1345
  },
  "checkpoints/coarse/meshgraphnet/stage3/best_info.json": {
-  "id": "1NXuurRoZ4oNO28RS6-8ea12k5OFNGKMB",
+  "id": "1C4u9GVtbM_vLPpWUMzNTtseqXZy0Fxt2",
   "size": 60
  },
  "checkpoints/coarse/meshgraphnet/stage3/best_model_checkpoint_learned_model.pth": {
-  "id": "126iq_tSLfVpIKViaQruStZ_59GcD2Y9w",
+  "id": "1pkTrLgkSel8g5i5WtYv2GEM1l3aKiiME",
   "size": 5480947
  },
  "checkpoints/coarse/meshgraphnet/stage3/best_model_checkpoint_mesh_edge_normalizer.pth": {
-  "id": "1h9VsGpK78Yr4CofiOzcCZQGSQCt6GEp1",
+  "id": "1KczzE2NXEjG5rfNGn_Tt_km903jjE-3V",
   "size": 3930
  },
  "checkpoints/coarse/meshgraphnet/stage3/best_model_checkpoint_node_dynamic_normalizer.pth": {
-  "id": "1P5aJKdMvFf1GXrQ9o9GSLEnD7yyCOuCl",
+  "id": "1enW540BTtSI_wYSNvw2ubx3UJTI2xRP9",
   "size": 3835
  },
  "checkpoints/coarse/meshgraphnet/stage3/best_model_checkpoint_node_normalizer.pth": {
-  "id": "1K4UyUTnJD6JCWoAFKBzttrJHflOJCOTp",
+  "id": "1nvY-gnPBDdlB27qndN8BGrh8IfqCrvVt",
   "size": 3747
  },
  "checkpoints/coarse/meshgraphnet/stage3/best_model_checkpoint_output_normalizer.pth": {
-  "id": "1du32ge0CtV41AKWHOzQTx1miNwpm8V3G",
+  "id": "1LS65Wc6qS2UzB9opTqQxdz2Gp082uNgb",
   "size": 3769
  },
  "checkpoints/coarse/meshgraphnet/stage3/best_model_checkpoint_stress_output_normalizer.pth": {
-  "id": "1eVn68MMh0c0dVNiMPLVK6vV0unbqyMlg",
+  "id": "1fGDWNTEgCv-Ju69nbHRhqT3g-WxMN9EN",
   "size": 3846
  },
  "checkpoints/coarse/meshgraphnet/stage3/best_model_checkpoint_world_edge_normalizer.pth": {
-  "id": "1QD5Po8idoqtnjfEzORKvPgBFoAia-eZN",
+  "id": "17bpSKblzzAOLKnIekerqOq8FU0AjoWDV",
   "size": 3813
  },
  "checkpoints/coarse/transolver/stage1/best_epoch_checkpoint.pth": {
-  "id": "1yXn10zO9ROv0UQF061JgorNgPuZs-6tY",
+  "id": "1SX8ST3FJyOWTDHdcCC6L7_X5jtSDsyvT",
   "size": 1345
  },
  "checkpoints/coarse/transolver/stage1/best_model_checkpoint_learned_model.pth": {
-  "id": "1Uolg6aNQjJKYM5LjKxEdqExuHee_iCvH",
+  "id": "1b2QWFLhmxjm9bD_iEsu2Dl_xvX9vH4Fb",
   "size": 15583505
  },
  "checkpoints/coarse/transolver/stage1/best_model_checkpoint_mesh_edge_normalizer.pth": {
-  "id": "13KyqGRq4TQkQjEHSJ6O9ntVjqCJz5M5J",
+  "id": "1gz6X184ke1sXCm396J7KXLGgH0Aq-zIC",
   "size": 3930
  },
  "checkpoints/coarse/transolver/stage1/best_model_checkpoint_node_dynamic_normalizer.pth": {
-  "id": "13qTxpgfmpEPHUK88xGTOnBIgNP6HkeGT",
+  "id": "18x1njfQBkLrjRAWMruoBiTJx_18iGJDS",
   "size": 3835
  },
  "checkpoints/coarse/transolver/stage1/best_model_checkpoint_node_normalizer.pth": {
-  "id": "1yCVOWpvyjpKOmOjOjRtF8d0ZWkF6D44b",
+  "id": "1leEae1l4vYZRlNwvReoi4-HdlLHjflgw",
   "size": 3747
  },
  "checkpoints/coarse/transolver/stage1/best_model_checkpoint_output_normalizer.pth": {
-  "id": "1s0Xd-drt9JDt3XpHW_hwmFmdTbQ5AmXx",
+  "id": "1-uw1FSl5hsUwKX_BkUW31NM1SO1IHxWk",
   "size": 3769
  },
  "checkpoints/coarse/transolver/stage1/best_model_checkpoint_stress_output_normalizer.pth": {
-  "id": "1QKPd44FciKIh4HixWLQ3vDBJ12QYwxQ4",
+  "id": "1eukOW3YurRNWBtIU6O-kibLMl4b7SyIe",
   "size": 3846
  },
  "checkpoints/coarse/transolver/stage1/best_model_checkpoint_world_edge_normalizer.pth": {
-  "id": "1Ok483IeaJVpP8IRIStglOkUMZFFNq1lR",
+  "id": "1uFmqxK1b9mKZITthXHayFlVlznPw1WK0",
   "size": 3813
  },
  "checkpoints/coarse/transolver/stage2/best_epoch_checkpoint.pth": {
-  "id": "188rXyeDmj5I3qiYpxKnz9PGcNJy7OxwY",
+  "id": "1P-qq5mSGAnb3HPWF97V8beP2meSWLfon",
   "size": 1345
  },
  "checkpoints/coarse/transolver/stage2/best_info.json": {
-  "id": "18IsrXX0U041coc3-SU__72bbcNE8TX9O",
+  "id": "1yl5pbAW-P_pfksFfOmcvM7qbyNeoSK_T",
   "size": 62
  },
  "checkpoints/coarse/transolver/stage2/best_model_checkpoint_learned_model.pth": {
-  "id": "10udaBtHXgjBLnxhWx1OtMr-Enni29TXx",
+  "id": "11mDtUU1RBnQxkxrtzAWTNqL8XHKAFYJ-",
   "size": 15583505
  },
  "checkpoints/coarse/transolver/stage2/best_model_checkpoint_mesh_edge_normalizer.pth": {
-  "id": "1AWol3Ty5SLOEyw4CRKgZgvHoGk6hohSG",
+  "id": "1nsyCOzdZtYrh_5Es4q4r6FiopPG61UWc",
   "size": 3930
  },
  "checkpoints/coarse/transolver/stage2/best_model_checkpoint_node_dynamic_normalizer.pth": {
-  "id": "1tMD8DMg4Di3h4mYac2bBsNWUGfbfAA2J",
+  "id": "1fUnQqAV1FUgTCbNRiZNJTdo5u9xUPq3e",
   "size": 3835
  },
  "checkpoints/coarse/transolver/stage2/best_model_checkpoint_node_normalizer.pth": {
-  "id": "1vDBaeyVHggiHQB0MsD7BmJ9z4SXSCn--",
+  "id": "1vufmPuyxbWnG6v92mjpFlomgcS3fWgFo",
   "size": 3747
  },
  "checkpoints/coarse/transolver/stage2/best_model_checkpoint_output_normalizer.pth": {
-  "id": "1F5PnbTYUiZaGEzm577z4NkQWxcc1gO7p",
+  "id": "1M-zRJ--YZGrO9zSADeT8N5h4HE78hjcF",
   "size": 3769
  },
  "checkpoints/coarse/transolver/stage2/best_model_checkpoint_stress_output_normalizer.pth": {
-  "id": "1G9oVw8dR5bGFcMNpakDGj6M--a9nYQPL",
+  "id": "1yxXrbkvFba9dYj61ET0BWtbo4v_w1bEQ",
   "size": 3846
  },
  "checkpoints/coarse/transolver/stage2/best_model_checkpoint_world_edge_normalizer.pth": {
-  "id": "1YQzc55rMyr89pTy1Fak2y0eYDWMKAXd7",
+  "id": "1F2XtMau-mrJK2F1P2dkRFnS0r3bY4RcV",
   "size": 3813
  },
  "checkpoints/coarse/transolver/stage3/best_epoch_checkpoint.pth": {
-  "id": "1zmxpjqFg-RrvDevD6H8QpO1anBHYmvB-",
+  "id": "1EiMstFLjTZssWdJWbvon21_V38VPrnjs",
   "size": 1345
  },
  "checkpoints/coarse/transolver/stage3/best_info.json": {
-  "id": "1hMXOc3KXaV23kzLLvxSweazsyEFU2f8b",
+  "id": "1hAS89l3YXm5MMXkvLmggHglVqvIsc8-9",
   "size": 60
  },
  "checkpoints/coarse/transolver/stage3/best_model_checkpoint_learned_model.pth": {
-  "id": "1bZdj9J-GGXzj3A2GeljQ5nI83tLKZPVV",
+  "id": "1WOHbsRmExvowwQoq2kUui8MgpP7wXLnw",
   "size": 19337761
  },
  "checkpoints/coarse/transolver/stage3/best_model_checkpoint_mesh_edge_normalizer.pth": {
-  "id": "13X-vSqcdjSLFbAMQGFuHsLJWZmEt10eN",
+  "id": "1iMeWx1RV10-pCC-h1ecaBePKslVHDDdD",
   "size": 3930
  },
  "checkpoints/coarse/transolver/stage3/best_model_checkpoint_node_dynamic_normalizer.pth": {
-  "id": "1XWCkIMSTn1NMOKImPG1VUuoSa5-IMJ36",
+  "id": "1eQ41vihjIiG9HfVXjbKNa9Y5NVvMBKxY",
   "size": 3835
  },
  "checkpoints/coarse/transolver/stage3/best_model_checkpoint_node_normalizer.pth": {
-  "id": "1MDDZkZDlKKzAZyhL77Qz3FnToHZVyb_M",
+  "id": "1J0A7JswF5fMDwT2mnDkYg9DhCnXIjyhE",
   "size": 3747
  },
  "checkpoints/coarse/transolver/stage3/best_model_checkpoint_output_normalizer.pth": {
-  "id": "1w82e_KaVe8FJMoaNjzALikJyJdG5XQQh",
+  "id": "1NoYdsXmOO3bsLZfJrQzzWFjJryyEoRF_",
   "size": 3769
  },
  "checkpoints/coarse/transolver/stage3/best_model_checkpoint_stress_output_normalizer.pth": {
-  "id": "1oO0rY0eKWymKKLDzwtefITzJDtF63qt8",
+  "id": "1NH7ow6EeYwa1ExqPmBFUv9uB_Jf19v5F",
   "size": 3846
  },
  "checkpoints/coarse/transolver/stage3/best_model_checkpoint_world_edge_normalizer.pth": {
-  "id": "1mzzglDe9WzhhgYdUwC48-aVSo-3jZqy1",
+  "id": "1KwUVUaJvw835ZOzzC9feaOeFr1ZV1qq5",
   "size": 3813
  },
  "datasets/coarse/coarse_1500_explicit.h5": {
-  "id": "16CY8jeiny1urEXZcqeKsNA4Hs0ujs7TT",
+  "id": "1ynYaaFoY4vFWIzc9jzSCupDFegUFTKyu",
   "size": 562102512
  },
  "datasets/coarse/coarse_1500_explicit_meta.json": {
-  "id": "1QEPahQj4LDxfTNs1EYtYW7TYCs6hEvrE",
+  "id": "1E0zuLWOiTIs5YnYBJ5u9ZsN_xRQrB6p7",
   "size": 4263
  },
  "datasets/coarse/coarse_1500_ranges.h5": {
-  "id": "1osIH6EgAPn3MnJ5srlMp-QC81PPCAW_C",
+  "id": "1mFrx6eNSRSauOZqnyYvFWLK5kgokbDsW",
   "size": 963540648
  },
  "datasets/coarse/coarse_1500_ranges_meta.json": {
-  "id": "1GblEbBD5Ngnh2Q9Q7TKUqxIgY8o_7r3j",
+  "id": "1sJYLdSZTd9cxTc65Wmdp74Bnn2_RcGNS",
   "size": 6610
  },
  "datasets/coarse/coarse_1500_test.h5": {
-  "id": "1WIoCj3yClamv3JN6qL3XRJF1gUp2YYFM",
+  "id": "1XKSai_sx0DssP2XjMOS4ln07LbJpcnNU",
   "size": 1525643024
  },
  "datasets/coarse/coarse_1500_test_meta.json": {
-  "id": "1imIc1zWLyV3LaT02UUf-8LRC49vdap5U",
+  "id": "1H2o91vXSu0AydCwFxB7tsfLTRIpfyEbL",
   "size": 11216
  },
  "datasets/coarse/coarse_1500_train_val.h5": {
-  "id": "1MckGeKe8HXo4Cz1ZHtSHtm-MmPZsy2FM",
+  "id": "1_9aSF2DR4hRqzOgEH_SbScUZC67c7RUD",
   "size": 5141822432
  },
  "datasets/coarse/coarse_1500_train_val_meta.json": {
-  "id": "1TAxPlhaDrYcCaDeCK8Ui28xAMOJsKXIM",
+  "id": "1KmOnqCfyhhDKFLHqe2-rvtcN7NzyJvSD",
   "size": 39533
  },
  "datasets/fine/fine_1500_explicit.h5": {
-  "id": "1P0wuErLdNMDyw1Hz6jFl-lR_z6UuFPM5",
+  "id": "1IUHeKBQ1MwSyL2RRjcmxdIMqvT2aVKFr",
   "size": 2730918224
  },
  "datasets/fine/fine_1500_explicit_meta.json": {
-  "id": "1RNk0qL1O3CQm_6jds6otT2Z8ORJOeA8B",
+  "id": "1_UHT9-HU_U1v-mWtoJjJ-FBooU1c8lkW",
   "size": 4218
  },
  "datasets/fine/fine_1500_ranges_meta.json": {
-  "id": "19_6EmnwWdSRahq_PwtLktuXjG6_WJjIF",
+  "id": "1jUvd1qdwGbhOf5yXlZ1KzMKguTfB5JQC",
   "size": 6298
  },
  "datasets/fine/fine_1500_test.h5": {
-  "id": "12G3YH--LOJs1SeHiQCcPZy139bemc6XJ",
+  "id": "1lyApnLUwprVgndU946dSBfd1kMon6ISl",
   "size": 7019709104
  },
  "datasets/fine/fine_1500_test_meta.json": {
-  "id": "1nSmD9T4SYTPGXZBz5ncSXm2sucLZGRn-",
+  "id": "1rjZmXCFnQ4196uhqMmai5c3o0tfIMV6D",
   "size": 10847
  },
  "datasets/fine/fine_1500_train_val.h5": {
-  "id": "1YcysxmCLuSLbg0mrmiHiOg7yjaryMeeT",
+  "id": "1Ji9EkVeZZVrbPsdojZY_DKOP50S0HSCm",
   "size": 24515238776
  },
  "datasets/fine/fine_1500_train_val_meta.json": {
-  "id": "1QEXZ1Wezfr_BuOl7V3OPGbq_zcIcPk8M",
+  "id": "1NOd5jET55Den6RE0VuU3uhvRWl5NyYd2",
   "size": 39149
  },
  "datasets/medium/medium_1500_test.h5": {
-  "id": "1w_dVRIn9IGdS4di7Flp7cbe1UyXMrApb",
+  "id": "1_U9pRZ0MVm8EqRkudYI8C8tzLgmnQXsR",
   "size": 3712080456
  },
  "datasets/medium/medium_1500_test_meta.json": {
-  "id": "1LQDsielg1GfSP9lyaReCQ8xvouDaHNez",
+  "id": "1VP1fq8ajy8kljme7XKqKuAkwf-jQ0o1O",
   "size": 10769
  },
  "datasets/medium/medium_1500_train_val.h5": {
-  "id": "16o9fwg-HGDzrf__yWzuYDlcJBDlSFBG4",
+  "id": "1DepwGOzKuQlZrAWNWGDMBhf9ZFlS7EEk",
   "size": 13987821112
  },
  "datasets/medium/medium_1500_train_val_meta.json": {
-  "id": "1zXGOYmFznnG-dp3-BkxuyZyi4wJKixPq",
+  "id": "1lbH7qZN8ciIORnbOisEd1fRmCn_6j5tU",
   "size": 39895
  }
 }

@@ -2,7 +2,7 @@
 
 One checkpoint per network: the weights behind the paper results. A staged model is its three stage networks (press / dwell / release).
 
-**Download:** [Google Drive](https://drive.google.com/drive/folders/1uM7avSw1_Ah34AjE-eqrxCvSyziz-8pX?usp=sharing), folder `PressNet++_release/checkpoints`. Unpack into this directory so that the paths in `configs/inference/*.json` resolve. `SHA256SUMS` lists every file; verify with `sha256sum -c SHA256SUMS`. `CHECKPOINTS.md` (next to it) records the training run each folder was taken from.
+**Download:** [Google Drive](https://drive.google.com/drive/folders/1bg84cJDI-JheQmmEUm2vOapzYo0dRI91?usp=sharing), folder `PressNet++_release/checkpoints`. Unpack into this directory so that the paths in `configs/inference/*.json` resolve. `SHA256SUMS` lists every file; verify with `sha256sum -c SHA256SUMS`. `CHECKPOINTS.md` (next to it) records the training run each folder was taken from.
 
 ## Layout
 
