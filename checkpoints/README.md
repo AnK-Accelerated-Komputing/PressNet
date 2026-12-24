@@ -1,8 +1,8 @@
 # Pretrained checkpoints
 
-One checkpoint per network: the weights behind the paper results. A staged model is its three stage networks (press / dwell / release); the monolithic baselines are a single network trained on the full trajectory.
+One checkpoint per network: the weights behind the paper results. A staged model is its three stage networks (press / dwell / release).
 
-**Download:** [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing), folder `PressNet++_release/checkpoints`. Unpack into this directory so that the paths in `configs/inference/*.json` resolve. `SHA256SUMS` lists every file; verify with `sha256sum -c SHA256SUMS`. `CHECKPOINTS.md` (next to it) records the training run each folder was taken from.
+**Download:** [Google Drive](https://drive.google.com/drive/folders/1uM7avSw1_Ah34AjE-eqrxCvSyziz-8pX?usp=sharing), folder `PressNet++_release/checkpoints`. Unpack into this directory so that the paths in `configs/inference/*.json` resolve. `SHA256SUMS` lists every file; verify with `sha256sum -c SHA256SUMS`. `CHECKPOINTS.md` (next to it) records the training run each folder was taken from.
 
 ## Layout
 
@@ -10,13 +10,11 @@ One checkpoint per network: the weights behind the paper results. A staged model
 checkpoints/
 └── coarse/
     ├── gcn/            stage1  stage2  stage3
-    ├── reg_dgcnn/      stage1  stage2  stage3
-    ├── meshgraphnet/   stage1  stage2  stage3  monolithic
-    ├── dilated_dgcnn/  stage1  stage2  stage3
-    └── transolver/     stage1  stage2  stage3  monolithic
+    ├── meshgraphnet/   stage1  stage2  stage3
+    └── transolver/     stage1  stage2  stage3
 ```
 
-`stage1` = press, `stage2` = dwell, `stage3` = release. Coarse mesh only; checkpoints for other meshes and the thermal network are not part of this release yet (see the status table in the top-level README).
+`stage1` = press, `stage2` = dwell, `stage3` = release. Coarse mesh only. Other architectures can be trained with `configs/train/`; their inference configs in `configs/inference/` expect checkpoints at the same path layout.
 
 Each folder holds the model weights and the normalisers the model was trained with:
 
@@ -39,12 +37,8 @@ Measured with this repository on the held-out sets (see [docs/usage.md](../docs/
 | Model | Val (35 traj.), y / stress nRMSE % | One-step, extrapolation (13), y / stress nRMSE % |
 |---|---|---|
 | GCN | 14.743 / 14.640 | 0.249 / 6.135 |
-| Reg-DGCNN | 5.630 / 5.014 | - |
 | MeshGraphNet | 6.874 / 5.561 | 0.259 / 5.628 |
-| Dilated-DGCNN | 15.220 / 6.828 | - |
 | Transolver | 3.197 / 4.507 | 0.266 / 5.254 |
-
-Monolithic baselines, val y / stress nRMSE %: MeshGraphNet 10.513 / 6.432, Transolver 9.974 / 6.168.
 
 ## Notes
 

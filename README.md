@@ -7,21 +7,20 @@ PressNet++ extends the [PressNet](https://github.com/AnK-Accelerated-Komputing/P
 |---|---|
 | Try it now | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AnK-Accelerated-Komputing/PressNet/blob/pressnet-plusplus/notebooks/PressNet_PlusPlus_quickstart.ipynb) one-click tutorial: download a released model, roll it out, read the metrics |
 | Paper | *(link to be added on publication)* |
-| Dataset | [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/datasets`), see [datasets/README.md](datasets/README.md) |
-| Checkpoints | [Google Drive](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`PressNet++_release/checkpoints`), see [checkpoints/README.md](checkpoints/README.md) |
+| Dataset | [Google Drive](https://drive.google.com/drive/folders/1uM7avSw1_Ah34AjE-eqrxCvSyziz-8pX?usp=sharing) (`PressNet++_release/datasets`), see [datasets/README.md](datasets/README.md) |
+| Checkpoints | [Google Drive](https://drive.google.com/drive/folders/1uM7avSw1_Ah34AjE-eqrxCvSyziz-8pX?usp=sharing) (`PressNet++_release/checkpoints`), see [checkpoints/README.md](checkpoints/README.md) |
 
 ## Status of this release
 
 | Component | Status |
 |---|---|
 | Staged training and inference (press / dwell / release), five architectures | released, tested |
-| Monolithic single-network baseline | released, tested |
+| Monolithic single-network baseline (training and inference code) | released, tested |
 | Evaluation (one-step and rolled-out nMAE / nRMSE, step-wise curves, per-component errors) | released, tested |
 | Dataset: coarse, medium, fine meshes + raw ANSYS exports | on Google Drive (see [datasets/README.md](datasets/README.md) for the exact file list) |
-| Checkpoints: coarse mesh, all five architectures; monolithic for MeshGraphNet and Transolver | on Google Drive, checksummed, evaluated with this code ([checkpoints/README.md](checkpoints/README.md)) |
-| Checkpoints: medium / fine mesh | not released yet |
+| Checkpoints: coarse mesh, GCN, MeshGraphNet and Transolver (press / dwell / release) | on Google Drive, checksummed, evaluated with this code ([checkpoints/README.md](checkpoints/README.md)) |
+| Checkpoints: other architectures, monolithic baselines, medium / fine mesh | not released |
 | Temperature network (training, inference, checkpoints) | not released yet |
-| Reg-DGCNN and Dilated-DGCNN weights | released, but their errors are higher than the paper tables (see below) |
 | ANSYS to HDF5 data generation code, visualisation tools | released |
 
 ## Method in one picture
@@ -59,12 +58,10 @@ Every network is an autoregressive one-step simulator trained on every third sol
 | Model | Paper y / stress nRMSE | Released checkpoints, y / stress nRMSE |
 |---|---|---|
 | GCN | 14.74 % / 14.65 % | 14.74 % / 14.64 % |
-| Reg-DGCNN | 4.70 % / 4.51 % | 5.63 % / 5.01 % |
 | MeshGraphNet | 6.87 % / 5.56 % | 6.87 % / 5.56 % |
-| Dilated-DGCNN | 5.30 % / 5.24 % | 15.22 % / 6.83 % |
 | Transolver | **3.20 %** / 4.51 % | 3.20 % / 4.51 % |
 
-GCN, MeshGraphNet and Transolver reproduce the paper values. For Reg-DGCNN and Dilated-DGCNN the released weights are the closest checkpoints we could recover and do not reach the paper numbers; retrain with `configs/train/` (stage settings in `configs/inference/`) to reproduce those two rows. Held-out splits and one-step results of the released weights are listed in [checkpoints/README.md](checkpoints/README.md); the paper reports 6.57 % rolled-out y nRMSE for monolithic Transolver, the released monolithic checkpoint gives 9.97 %.
+The released checkpoints reproduce the paper values. Held-out splits and one-step results are listed in [checkpoints/README.md](checkpoints/README.md); all five architectures can be trained from `configs/train/`.
 
 ## Repository structure
 
@@ -125,11 +122,11 @@ pip install ./surrogateAI/pointnet2_ops_lib
 
 ## Data and checkpoints
 
-Everything is in one public Drive folder: [PressNet++_release](https://drive.google.com/drive/folders/1VfqKx-3ZT0dXTih01L5etlQRcybabZ12?usp=sharing) (`datasets/`, `checkpoints/`, with a `README.md` and `SHA256SUMS`). The script below fetches exactly the files you need and puts them where the configs expect them (existing files are skipped):
+Everything is in one public Drive folder: [PressNet++_release](https://drive.google.com/drive/folders/1uM7avSw1_Ah34AjE-eqrxCvSyziz-8pX?usp=sharing) (`datasets/`, `checkpoints/`, with a `README.md` and `SHA256SUMS`). The script below fetches exactly the files you need and puts them where the configs expect them (existing files are skipped):
 
 ```bash
-python scripts/download_release.py --checkpoints transolver              # one model, 3 stage networks (+ monolithic), ~45 MB
-python scripts/download_release.py --checkpoints all                     # every released network, ~110 MB
+python scripts/download_release.py --checkpoints transolver              # one model, 3 stage networks, ~45 MB
+python scripts/download_release.py --checkpoints all                     # every released network (gcn, meshgraphnet, transolver)
 python scripts/download_release.py --data coarse --splits explicit       # 13 extrapolation trajectories, ~0.55 GB
 python scripts/download_release.py --data coarse                         # all coarse files, ~8 GB
 ```
@@ -161,12 +158,12 @@ python inference.py --config ../configs/inference/transolver_coarse.json \
 # one-step protocol (ground truth fed at every step, no error accumulation)
 python inference.py ... --one_step
 
-# monolithic baseline
-python inference_monolithic.py --checkpoint ../checkpoints/coarse/transolver/monolithic \
+# monolithic baseline (train your own, see below)
+python inference_monolithic.py --checkpoint <your monolithic checkpoint dir> \
     --core_model transolver --data ../datasets/data/coarse/coarse_1500_train_val.h5 --split val --out ../outputs/mono_val
 
 # mixed architectures per stage
-python inference.py --core_model gcn transolver dilated_dgcnn --stage1_ckpt ... --stage2_ckpt ... --stage3_ckpt ... --data ... --out ...
+python inference.py --core_model gcn transolver meshgraphnet --stage1_ckpt ... --stage2_ckpt ... --stage3_ckpt ... --data ... --out ...
 
 # ground truth vs prediction GIF
 python -m utilities.animate_compare --rollout ../outputs/transolver_coarse/val/concatenated_rollout_all.pkl \

@@ -1,7 +1,7 @@
 """Download released PressNet++ checkpoints and dataset files from Google Drive.
 
-    python scripts/download_release.py --checkpoints transolver            # 3 stage networks (+ monolithic), ~45 MB
-    python scripts/download_release.py --checkpoints all                   # every released network, ~110 MB
+    python scripts/download_release.py --checkpoints transolver            # 3 stage networks, ~45 MB
+    python scripts/download_release.py --checkpoints all                   # every released network, ~55 MB
     python scripts/download_release.py --data coarse --splits explicit     # one dataset split, ~0.5 GB
     python scripts/download_release.py --data coarse                       # every coarse file, ~8 GB
 
@@ -16,7 +16,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODELS = ["gcn", "reg_dgcnn", "meshgraphnet", "dilated_dgcnn", "transolver"]
+MODELS = ["gcn", "meshgraphnet", "transolver"]
 SPLITS = ["train_val", "explicit", "ranges", "test"]
 
 

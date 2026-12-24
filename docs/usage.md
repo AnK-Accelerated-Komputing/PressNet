@@ -20,7 +20,7 @@ A CUDA GPU is recommended; the code also runs on CPU, slowly. `torch-scatter` is
 ## 2. Download data and checkpoints
 
 ```bash
-python scripts/download_release.py --checkpoints all                  # released networks, ~110 MB
+python scripts/download_release.py --checkpoints all                  # released networks, ~55 MB
 python scripts/download_release.py --data coarse --splits explicit    # smallest test file, ~0.55 GB
 python scripts/download_release.py --data coarse                      # all coarse files, ~8 GB
 ```
