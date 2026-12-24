@@ -239,4 +239,7 @@ and the PressNet dataset:
 
 ## License
 
-*(to be added by the authors before publication)*
+- **Code:** [Apache License 2.0](LICENSE) (see [NOTICE](NOTICE) for third-party components that keep their own licenses).
+- **Dataset and checkpoints** (Google Drive release): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share and adapt them, including commercially, as long as you give credit by citing the papers below.
+
+Copyright 2026 Accelerated Komputing Pvt. Ltd.

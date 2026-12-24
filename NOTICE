@@ -1,0 +1,21 @@
+PressNet++
+Copyright 2026 Accelerated Komputing Pvt. Ltd.
+
+This product includes software developed at Accelerated Komputing Pvt. Ltd.
+
+Third-party code
+----------------
+- surrogateAI/models/encode_process_decode.py, normalization.py and utilities/common.py contain code
+  originally written by DeepMind Technologies Limited (MeshGraphNets, Copyright 2020, Apache License 2.0).
+- surrogateAI/models/transolver.py implements the Physics-Attention layer of Transolver
+  (Wu et al., ICML 2024; reference implementation MIT licensed).
+- surrogateAI/models/regDGCNN_seg.py follows the Reg-DGCNN model of DrivAerNet++
+  (Elrefaie et al.; reference implementation MIT licensed).
+- surrogateAI/pointnet2_ops_lib is the PointNet++ farthest-point-sampling CUDA extension
+  (Pointnet2_PyTorch, MIT licensed).
+Each of these remains under the terms of its original license.
+
+Data and model weights
+----------------------
+The dataset and the released checkpoints are distributed separately (Google Drive) under the
+Creative Commons Attribution 4.0 International license (CC BY 4.0), see README.md.
