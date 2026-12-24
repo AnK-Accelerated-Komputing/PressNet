@@ -47,6 +47,39 @@ The normalisers are running statistics collected during training and frozen at i
 
 `inference.py` picks the files by prefix: `best_model_checkpoint_*` if present, else `epoch_model_checkpoint_*`, else `model_checkpoint_*`. The released folders contain the `best_` files.
 
+## How the checkpoints were trained, and the monolithic baseline
+
+**Training of the three stage checkpoints.** Every network is a one-step simulator: given the blank at solver step *t*, it predicts the state at step *t + 3* (0.03 s later; skip-3). To roll out 15 s it is called again and again on its own output. The three stage networks differ only in **which part of the cycle they see during training**. All of them train on the same 82 training trajectories (the `train_val` file is split 70/30 with a fixed seed into 82 train / 35 validation trajectories), but each one only gets the steps of its own regime:
+
+| Checkpoint folder | Trained on (solver steps) | Command |
+|---|---|---|
+| `stage1/` (press) | 1 to 500 | `STAGES="1" bash scripts/train_all_stages.sh <model> coarse` |
+| `stage2/` (dwell) | 501 to 1000 | `STAGES="2" bash scripts/train_all_stages.sh <model> coarse` |
+| `stage3/` (release) | 1001 to the end of the trajectory | `STAGES="3" bash scripts/train_all_stages.sh <model> coarse` |
+
+Without `STAGES`, `bash scripts/train_all_stages.sh <model> coarse` trains all three one after the other and writes three checkpoint folders. The stages share no weights, so they can be trained in parallel on different GPUs. During training the checkpoint with the best validation loss is saved (that is the `best_` snapshot in the folder). The reason for splitting is that press, dwell and release are physically very different, so each network only has to learn one of them.
+
+**Monolithic baseline (what it is).** The same architecture trained as **one single network on the whole trajectory** (solver steps 1 to the end, no split into regimes). At inference one monolithic checkpoint rolls out the full 0 to 15 s by itself (`inference_monolithic.py`), while a staged model hands over between three checkpoints (`inference.py`). The paper uses it as the control that shows what staging buys, for example for Transolver on the coarse mesh the rolled-out y-displacement nRMSE goes from 6.57 % (monolithic) to 3.20 % (staged). A monolithic checkpoint is one folder (no `stage1/2/3`). Monolithic checkpoints are not part of this download; to reproduce that comparison train it yourself and score both with the same evaluation:
+
+```bash
+STAGES="4" bash scripts/train_all_stages.sh transolver coarse        # monolithic = stage 4 = whole trajectory
+cd surrogateAI
+python inference_monolithic.py --checkpoint <monolithic checkpoint folder> --core_model transolver \
+    --data ../datasets/data/coarse/coarse_1500_train_val.h5 --split val --out ../outputs/mono_val
+python -m utilities.evaluate_metrics --rollout ../outputs/mono_val/concatenated_rollout_all.pkl --out ../outputs/mono_val/evaluation
+```
+
+**Which released checkpoints give which paper numbers.** The staged results in the paper (in-distribution benchmark, extrapolation, unseen shapes, one-step vs rolled-out) are produced by the three stage folders of a model used together:
+
+| Paper experiment | Checkpoints used | Data and flags |
+|---|---|---|
+| In-distribution, rolled-out (the main benchmark table) | `stage1` + `stage2` + `stage3` of the model | `coarse_1500_train_val.h5`, `--split val` (35 trajectories) |
+| Extrapolation (withheld parametric variations of seen shapes) | the same three folders | `coarse_1500_explicit.h5`, `--split test` (13 trajectories) |
+| Unseen die shapes | the same three folders | `coarse_1500_ranges.h5`, `--split test` (20 trajectories) |
+| One-step instead of rolled-out | the same three folders | add `--one_step` |
+
+The exact commands for every table and figure are in [docs/reproducing_paper.md](../docs/reproducing_paper.md); the numbers these released checkpoints give are in the results table below.
+
 ## How to use them
 
 You normally never open these files yourself. A config names the three folders and the architecture, and `inference.py` does the rest:
